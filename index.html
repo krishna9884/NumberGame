@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Digit Guess Game</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8fafc;
+      color: #334155;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1e293b;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin: 0;
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: #374151;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: monospace;
+      letter-spacing: 0.1em;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+    }
+
+    .btn-secondary {
+      background: #6b7280;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #4b5563;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background: #f1f5f9;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      background: #3b82f6;
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .number-btn {
+      width: 3rem;
+      height: 3rem;
+      border: 2px solid #d1d5db;
+      border-radius: 8px;
+      background: white;
+      font-size: 1.125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .number-btn:hover {
+      border-color: #9ca3af;
+    }
+
+    .number-btn.correct {
+      background: #10b981;
+      color: white;
+      border-color: #10b981;
+    }
+
+    .number-btn.incorrect {
+      background: #ef4444;
+      color: white;
+      border-color: #ef4444;
+    }
+
+    .results {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .result-item {
+      padding: 0.75rem;
+      border-left: 4px solid #3b82f6;
+      background: #f8fafc;
+      margin-bottom: 0.5rem;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .result-guess {
+      font-family: monospace;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .result-feedback {
+      font-size: 0.875rem;
+      color: #64748b;
+      margin-top: 0.25rem;
+    }
+
+    .success-message {
+      background: #10b981;
+      color: white;
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600;
+      margin: 1rem 0;
+    }
+
+    .error-message {
+      background: #ef4444;
+      color: white;
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600;
+      margin: 1rem 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+      font-size: 0.875rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .legend-color {
+      width: 1rem;
+      height: 1rem;
+      border-radius: 4px;
+    }
+
+    .legend-correct {
+      background: #10b981;
+    }
+
+    .legend-incorrect {
+      background: #ef4444;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Digit Guess Game</h1>
+
+  <div class="card" id="setup">
+    <div class="card-header">
+      <h2 class="card-title">Setup Game</h2>
+    </div>
+    <div class="card-content">
+      <div class="form-group">
+        <label for="secretInput">Enter your 4-digit secret number:</label>
+        <input type="password" id="secretInput" maxlength="4" placeholder="Enter 4 digits">
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="startGame()">Start Game</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card hidden" id="game">
+    <div class="card-header">
+      <h2 class="card-title">Make Your Guess</h2>
+    </div>
+    <div class="card-content">
+      <div class="stats">
+        <span>Attempts: <span class="badge" id="counter">0</span></span>
+      </div>
+      
+      <div class="form-group">
+        <label for="guessInput">Your guess (4 digits):</label>
+        <input type="text" id="guessInput" maxlength="4" placeholder="0000">
+      </div>
+      
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="makeGuess()">Submit Guess</button>
+        <button class="btn btn-secondary" onclick="giveUp()">Give Up</button>
+      </div>
+      
+      <div class="results" id="output"></div>
+    </div>
+  </div>
+
+  <div class="card hidden" id="tracker">
+    <div class="card-header">
+      <h2 class="card-title">Number Tracker</h2>
+    </div>
+    <div class="card-content">
+      <div class="legend">
+        <div class="legend-item">
+          <div class="legend-color legend-correct"></div>
+          <span>In secret number</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color legend-incorrect"></div>
+          <span>Not in secret</span>
+        </div>
+      </div>
+      <div class="tracker-grid" id="numbers"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let secret = [];
+  let guesses = 0;
+
+  function startGame() {
+    const input = document.getElementById("secretInput").value;
+
+    if (input.length !== 4 || isNaN(input)) {
+      alert("Enter exactly 4 digits");
+      return;
+    }
+
+    secret = input.split('').map(Number);
+
+    document.getElementById("setup").classList.add("hidden");
+    document.getElementById("game").classList.remove("hidden");
+    document.getElementById("tracker").classList.remove("hidden");
+
+    createTracker();
+  }
+
+  function makeGuess() {
+    const guessStr = document.getElementById("guessInput").value;
+
+    if (guessStr.length !== 4 || isNaN(guessStr)) {
+      alert("Please enter exactly 4 digits");
+      return;
+    }
+
+    const guess = guessStr.split('').map(Number);
+    guesses++;
+    document.getElementById("counter").innerText = guesses;
+
+    const result = check(secret, guess);
+    const output = document.getElementById("output");
+
+    const resultDiv = document.createElement('div');
+    resultDiv.className = 'result-item';
+    resultDiv.innerHTML = `
+      <div class="result-guess">Guess ${guesses}: ${guessStr}</div>
+      <div class="result-feedback">Correct digits: ${result.d} | Correct positions: ${result.p}</div>
+    `;
+    output.appendChild(resultDiv);
+
+    if (result.p === 4) {
+      const successDiv = document.createElement('div');
+      successDiv.className = 'success-message';
+      successDiv.innerHTML = `Congratulations! You found the secret number: ${secret.join('')}`;
+      output.appendChild(successDiv);
+      document.getElementById("guessInput").disabled = true;
+      document.querySelector('.btn-primary').disabled = true;
+    }
+
+    document.getElementById("guessInput").value = '';
+    document.getElementById("guessInput").focus();
+  }
+
+  function check(secret, guess) {
+    let p = 0;
+    let secretCounts = {};
+    let guessCounts = {};
+    
+    // Count positions and build frequency maps
+    for (let i = 0; i < 4; i++) {
+      if (guess[i] === secret[i]) {
+        p++;
+      } else {
+        secretCounts[secret[i]] = (secretCounts[secret[i]] || 0) + 1;
+        guessCounts[guess[i]] = (guessCounts[guess[i]] || 0) + 1;
+      }
+    }
+    
+    // Count digits (excluding correct positions)
+    let d = p;
+    for (let digit in guessCounts) {
+      if (secretCounts[digit]) {
+        d += Math.min(guessCounts[digit], secretCounts[digit]);
+      }
+    }
+    
+    return { d, p };
+  }
+
+  function giveUp() {
+    const output = document.getElementById("output");
+    const failureDiv = document.createElement('div');
+    failureDiv.className = 'error-message';
+    failureDiv.innerHTML = `Game Over! The secret number was: ${secret.join('')}`;
+    output.appendChild(failureDiv);
+    document.getElementById("guessInput").disabled = true;
+    document.querySelector('.btn-primary').disabled = true;
+  }
+
+  function createTracker() {
+    const container = document.getElementById("numbers");
+
+    for (let i = 0; i <= 9; i++) {
+      const div = document.createElement("div");
+      div.className = "number-btn";
+      div.innerText = i;
+      div.onclick = () => toggle(div);
+      container.appendChild(div);
+    }
+  }
+
+  function toggle(el) {
+    if (el.classList.contains("correct")) {
+      el.classList.remove("correct");
+      el.classList.add("incorrect");
+    } else if (el.classList.contains("incorrect")) {
+      el.classList.remove("incorrect");
+    } else {
+      el.classList.add("correct");
+    }
+  }
+</script>
+
+</body>
+</html>
